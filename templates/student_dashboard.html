@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Face Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6f42c1;
+            --light: #f8f9fc;
+            --dark: #2e3a59;
+            --success: #1cc88a;
+            --danger: #e74a3b;
+            --info: #36b9cc;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-title {
+            color: var(--dark);
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .btn-logout {
+            background: linear-gradient(to right, var(--danger), #c03529);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 8px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+        
+        .welcome-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .welcome-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .welcome-text {
+            color: var(--dark);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+        
+        .btn-scan {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 15px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-scan:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+        
+        .features-section {
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            color: var(--dark);
+            font-weight: 600;
+            margin: 0 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .feature-description {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+        
+        .instructions {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .instructions-title {
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .instructions-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .instructions-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .instruction-number {
+            background: var(--primary);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title"><i class="fas fa-user-graduate me-2"></i>Student Dashboard</h1>
+            <a href="{{ url_for('logout') }}" class="btn-logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+        </div>
+
+        <div class="welcome-card">
+            <div class="welcome-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+            <p class="welcome-text">Click below to mark your attendance using facial recognition</p>
+            <a href="{{ url_for('attendance_scanner') }}" class="btn-scan">
+                <i class="fas fa-camera me-2"></i>Mark Attendance
+            </a>
+        </div>
+        
+        <div class="features-section">
+            <h3 class="section-title"><i class="fas fa-star me-2"></i>How It Works</h3>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h4 class="feature-title">Facial Recognition</h4>
+                    <p class="feature-description">Our system uses advanced facial recognition technology to verify your identity securely.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4 class="feature-title">Quick Process</h4>
+                    <p class="feature-description">Mark your attendance in seconds with just a quick scan of your face.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="feature-title">Secure & Private</h4>
+                    <p class="feature-description">Your facial data is encrypted and stored securely with privacy protections.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3 class="instructions-title"><i class="fas fa-info-circle me-2"></i>Instructions for Attendance</h3>
+            <ul class="instructions-list">
+                <li>
+                    <span class="instruction-number">1</span>
+                    <span>Ensure you are in a well-lit environment for accurate facial recognition.</span>
+                </li>
+                <li>
+                    <span class="instruction-number">2</span>
+                    <span>Position your face clearly in front of the camera without obstructions.</span>
+                </li>
+                <li>
+                    <span class="instruction-number">3</span>
+                    <span>Remove sunglasses, hats, or anything that might obscure your facial features.</span>
+                </li>
+                <li>
+                    <span class="instruction-number">4</span>
+                    <span>Stay still for a few seconds while the system verifies your identity.</span>
+                </li>
+                <li>
+                    <span class="instruction-number">5</span>
+                    <span>Wait for the confirmation message before closing the camera window.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
